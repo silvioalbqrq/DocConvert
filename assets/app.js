@@ -9,7 +9,7 @@ function formatSize(b){ if(!isFinite(b)) return '—'; if(b<1024) return b+' B';
 function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
 
 /* Libs PDF auto-hospedadas e carregadas sob demanda (so na aba usada). */
-const LIB_URLS={pdflib:"assets/lib/pdf-lib.min.js?v=20261209d",pdfjs:"assets/lib/pdf.min.js?v=20261209d"};
+const LIB_URLS={pdflib:"assets/lib/pdf-lib.min.js?v=20261209e",pdfjs:"assets/lib/pdf.min.js?v=20261209e"};
 const libPromises={};
 function loadScriptOnce(src){
   if([...document.scripts].some(s=>(s.src||"").includes(src.split("?")[0])))return Promise.resolve();
@@ -23,7 +23,7 @@ function loadPdfLib(){
 function loadPdfJs(){
   if(typeof pdfjsLib!=="undefined")return Promise.resolve();
   libPromises.pdfjs ??= loadScriptOnce(LIB_URLS.pdfjs).then(()=>{
-    try{ pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("assets/lib/pdf.worker.min.js?v=20261209d",document.baseURI).href; }catch(e){}
+    try{ pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("assets/lib/pdf.worker.min.js?v=20261209e",document.baseURI).href; }catch(e){}
   });
   return libPromises.pdfjs;
 }
@@ -263,10 +263,10 @@ async function convertImages(){
 function stampMeta(doc,{title,author,subject,keywords,level,full}){
   const now=new Date();
   doc.setTitle(title||'');
-  if(full===false){ doc.setProducer('DocConvert v2'); doc.setCreationDate(now); doc.setModificationDate(now); return; }
+  if(full===false){ doc.setCreationDate(now); doc.setModificationDate(now); return; }
   doc.setAuthor(author||''); doc.setSubject(subject||'');
   doc.setKeywords(keywords?keywords.split(',').map(s=>s.trim()):[]);
-  doc.setProducer('DocConvert v2 (pdf-lib)'); doc.setCreator('DocConvert — PDF compatível '+(level||'').toUpperCase());
+  doc.setCreator('DocConvert — PDF compatível '+(level||'').toUpperCase());
   doc.setCreationDate(now); doc.setModificationDate(now);
 }
 
@@ -338,13 +338,12 @@ async function compressPDF(){
       log('comp','p.'+i+' — '+canvas.width+'×'+canvas.height+'px → JPEG '+formatSize(imgBytes.length),'ok');
       await sleep(0);
     }
-    if(removeMeta){ out.setProducer('DocConvert v2'); out.setCreator('DocConvert'); out.setKeywords([]); }
+    if(removeMeta){ out.setCreator('DocConvert'); out.setKeywords([]); }
     else{ try{ const m=await pdf.getMetadata(); const inf=m.info||{};
       if(inf.Title)out.setTitle(inf.Title);
       if(inf.Author)out.setAuthor(inf.Author);
       if(inf.Subject)out.setSubject(inf.Subject);
       if(inf.Keywords)out.setKeywords(String(inf.Keywords).split(/[\s,;]+/).filter(Boolean));
-      if(inf.Producer)out.setProducer(inf.Producer);
       if(inf.Creator)out.setCreator(inf.Creator);
       if(inf.CreationDate)out.setCreationDate(inf.CreationDate);
       if(inf.ModDate)out.setModificationDate(inf.ModDate);
@@ -386,7 +385,7 @@ async function optimizePDF(){
         try{
           const doc=await PDFDocument.load(await readFileAB(f),{ignoreEncryption:true});
           if(title)doc.setTitle(title); if(author)doc.setAuthor(author);
-          doc.setProducer('DocConvert v2 (pdf-lib)'); doc.setCreator('DocConvert'); doc.setModificationDate(new Date());
+          doc.setCreator('DocConvert'); doc.setModificationDate(new Date());
           const bytes=await doc.save({useObjectStreams:true});
           const name=outName(f.name);
           downloadBlob(new Blob([bytes],{type:'application/pdf'}),name); ok++;
@@ -414,7 +413,7 @@ async function optimizePDF(){
     if(pages===0) throw new Error('Nenhuma página válida para mesclar.');
     setProgress('opt',82,'Metadados…');
     if(title)merged.setTitle(title); if(author)merged.setAuthor(author);
-    merged.setProducer('DocConvert v2 (pdf-lib)'); merged.setCreator('DocConvert'); merged.setCreationDate(new Date());
+    merged.setCreator('DocConvert'); merged.setCreationDate(new Date());
     if(pass||getEl('opt-noprint').checked||getEl('opt-nocopy').checked)
       log('opt','⚠ Senha/flags registradas como metadados informativos — sem criptografia real (limitação do navegador).','warn');
     setProgress('opt',92,'Salvando…');
