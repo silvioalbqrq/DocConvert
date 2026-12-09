@@ -9,7 +9,7 @@ function formatSize(b){ if(!isFinite(b)) return '—'; if(b<1024) return b+' B';
 function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
 
 /* Libs PDF auto-hospedadas e carregadas sob demanda (so na aba usada). */
-const LIB_URLS={pdflib:"assets/lib/pdf-lib.min.js?v=20261209b",pdfjs:"assets/lib/pdf.min.js?v=20261209b"};
+const LIB_URLS={pdflib:"assets/lib/pdf-lib.min.js?v=20261209c",pdfjs:"assets/lib/pdf.min.js?v=20261209c"};
 const libPromises={};
 function loadScriptOnce(src){
   if([...document.scripts].some(s=>(s.src||"").includes(src.split("?")[0])))return Promise.resolve();
@@ -23,7 +23,7 @@ function loadPdfLib(){
 function loadPdfJs(){
   if(typeof pdfjsLib!=="undefined")return Promise.resolve();
   libPromises.pdfjs ??= loadScriptOnce(LIB_URLS.pdfjs).then(()=>{
-    try{ pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("assets/lib/pdf.worker.min.js?v=20261209b",document.baseURI).href; }catch(e){}
+    try{ pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("assets/lib/pdf.worker.min.js?v=20261209c",document.baseURI).href; }catch(e){}
   });
   return libPromises.pdfjs;
 }
@@ -208,24 +208,38 @@ async function convertImages(){
       setProgress('img',Math.round(5+(idx/state.img.length)*85),'Processando '+file.name+'…');
       try{
         const url=await readFileDataURL(file); const im=await loadImage(url);
-        const cv=document.createElement('canvas'); cv.width=im.naturalWidth; cv.height=im.naturalHeight;
-        cv.getContext('2d').drawImage(im,0,0);
+        /* Compressao na origem: limita os pixels embutidos ao util na pagina
+           (150 dpi na pagina final; 2560 px no modo "original") ANTES de codificar,
+           entao a reducao nao depende so da qualidade JPEG. */
+        const PRINT_DPI=150, MAX_ORIGINAL_DIM=2560;
+        let W,H,maxWpx,maxHpx;
+        if(pageSize==='original'){
+          const s0=Math.min(1,MAX_ORIGINAL_DIM/Math.max(im.naturalWidth,im.naturalHeight));
+          W=Math.round(im.naturalWidth*s0); H=Math.round(im.naturalHeight*s0);
+          maxWpx=W; maxHpx=H;
+        }else{
+          let pw,ph; [pw,ph]=SIZES[pageSize];
+          const aspect=im.naturalWidth/im.naturalHeight;
+          W=pw; H=ph;
+          if(orient==='landscape')[W,H]=[Math.max(pw,ph),Math.min(pw,ph)];
+          else if(orient==='portrait')[W,H]=[Math.min(pw,ph),Math.max(pw,ph)];
+          else if(aspect>1&&pw/ph<=1)[W,H]=[ph,pw];
+          maxWpx=W*PRINT_DPI/72; maxHpx=H*PRINT_DPI/72;
+        }
+        const scale=Math.min(1,maxWpx/im.naturalWidth,maxHpx/im.naturalHeight);
+        const cw=Math.max(1,Math.round(im.naturalWidth*scale)), ch=Math.max(1,Math.round(im.naturalHeight*scale));
+        const cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+        cv.getContext('2d').drawImage(im,0,0,cw,ch);
         const b64=cv.toDataURL('image/jpeg',quality).split(',')[1];
         const bytes=b64ToBytes(b64);
         const doc=doMerge?merged:await PDFDocument.create();
         const emb=await doc.embedJpg(bytes);
-        let pw,ph;
-        if(pageSize==='original'){pw=emb.width;ph=emb.height;} else {[pw,ph]=SIZES[pageSize];}
-        const aspect=emb.width/emb.height;
-        let W=pw,H=ph;
-        if(orient==='landscape')[W,H]=[Math.max(pw,ph),Math.min(pw,ph)];
-        else if(orient==='portrait')[W,H]=[Math.min(pw,ph),Math.max(pw,ph)];
-        else if(aspect>1&&pw/ph<=1)[W,H]=[ph,pw];
         const page=doc.addPage([W,H]);
         const dw=W-margin*2, dh=H-margin*2, s=Math.min(dw/emb.width,dh/emb.height);
         const sw=emb.width*s, sh=emb.height*s;
         page.drawImage(emb,{x:margin+(dw-sw)/2,y:margin+(dh-sh)/2,width:sw,height:sh});
         if(!doMerge){ stampMeta(doc,{title:file.name.replace(/\.[^.]+$/,''),author,subject,keywords,level,full:fullXmp}); singles.push({doc,name:outName(file.name)}); }
+        if(scale<1) log('img','↳ '+file.name+' redimensionada para '+cw+'×'+ch+'px antes de codificar (compressão)','info');
         log('img','✓ '+file.name+' → página '+Math.round(sw)+'×'+Math.round(sh)+' pt','ok');
       }catch(err){ log('img','✗ '+file.name+': '+err.message,'err'); }
     }
@@ -233,12 +247,12 @@ async function convertImages(){
     const before=state.img.reduce((s,f)=>s+f.size,0); let after=0;
     if(doMerge&&merged){
       stampMeta(merged,{title,author,subject,keywords,level,full:fullXmp});
-      const bytes=await merged.save(); after=bytes.length;
+      const bytes=await merged.save({useObjectStreams:true}); after=bytes.length;
       const mergedName=outName(state.img[0].name);
       downloadBlob(new Blob([bytes],{type:'application/pdf'}),mergedName);
       log('img','PDF gerado: '+mergedName+' ('+formatSize(after)+'). Lembrete: compatibilidade não certificada — valide no veraPDF se precisar de prova formal.','ok');
     } else {
-      for(const {doc,name} of singles){ const b=await doc.save(); after+=b.length; downloadBlob(new Blob([b],{type:'application/pdf'}),name); await sleep(250); log('img','Salvo: '+name+' ('+formatSize(b.length)+')','ok'); }
+      for(const {doc,name} of singles){ const b=await doc.save({useObjectStreams:true}); after+=b.length; downloadBlob(new Blob([b],{type:'application/pdf'}),name); await sleep(250); log('img','Salvo: '+name+' ('+formatSize(b.length)+')','ok'); }
     }
     setProgress('img',100,'Concluído!');
     const ratio=before>0?((1-after/before)*100).toFixed(1):'—';
