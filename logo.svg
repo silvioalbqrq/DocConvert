@@ -1,1 +1,11 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='#1C1917'/><rect x='0' y='26' width='32' height='3' fill='#059669'/><text x='16' y='22' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'>DC</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DocConvert">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1C1917"/>
+  <path d="M19 10h16l11 11v32H19z" fill="#FFFFFF"/>
+  <path d="M35 10v11h11z" fill="#CBD5E1"/>
+  <rect x="24" y="27" width="15" height="3.6" rx="1.8" fill="#94A3B8"/>
+  <rect x="24" y="34" width="10" height="3.6" rx="1.8" fill="#94A3B8"/>
+  <rect x="24" y="41" width="13" height="3.6" rx="1.8" fill="#94A3B8"/>
+  <circle cx="46" cy="46" r="11.5" fill="#059669" stroke="#1C1917" stroke-width="3"/>
+  <path d="M42.5 50.5v-8m0 0-3 3m3-3 3 3" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M49.5 41.5v8m0 0-3-3m3 3 3-3" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

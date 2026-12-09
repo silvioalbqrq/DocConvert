@@ -1,6 +1,6 @@
 /* Service worker — cache do shell para uso offline (libs PDF entram em runtime).
    Ao publicar uma nova versão, atualize VERSION junto com <meta name="asset-v">. */
-const VERSION = "20261209a";
+const VERSION = "20261209b";
 const SHELL = `docconv-shell-${VERSION}`;
 
 const CORE = [
@@ -13,6 +13,9 @@ const CORE = [
   "site.webmanifest",
   "favicon.svg",
   "logo.svg",
+  "apple-touch-icon.png",
+  "android-chrome-192x192.png",
+  "android-chrome-512x512.png",
 ];
 
 self.addEventListener("install", (event) => {

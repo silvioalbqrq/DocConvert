@@ -71,7 +71,7 @@ def main() -> int:
     valores = set(versoes.values())
     checar(all(valores) and len(valores) == 1 and None not in valores,
            f"versao unica nos assets ({versoes})")
-    checar("20261209a" in app and "assets/lib/pdf-lib.min.js?v=" in app,
+    checar(versoes["meta"] in app and "assets/lib/pdf-lib.min.js?v=" in app,
            "app.js carrega libs locais com a mesma versao")
 
     print("Manifest")

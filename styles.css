@@ -24,7 +24,7 @@
   #conteudo:focus{outline:none}
   header{background:var(--navy);border-bottom:3px solid var(--accent);padding:0 2rem;height:62px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
   .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff;font-weight:800;font-size:1.05rem}
-  .logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:grid;place-items:center;font-size:15px}
+  .logo-icon{width:36px;height:36px;border-radius:9px;display:block;flex:none}
   .header-badge{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);border:1px solid var(--border-dark);padding:.25rem .7rem;border-radius:20px}
   .hero{background:linear-gradient(180deg,#292524 0%,#1C1917 100%);text-align:center;padding:2.2rem 1.5rem 5.5rem;color:#fff}
   .hero-eyebrow{color:#6EE7B7;text-transform:uppercase;letter-spacing:.22em;font-size:.7rem;font-weight:700;margin:0 0 .8rem}

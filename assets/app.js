@@ -9,7 +9,7 @@ function formatSize(b){ if(!isFinite(b)) return '—'; if(b<1024) return b+' B';
 function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
 
 /* Libs PDF auto-hospedadas e carregadas sob demanda (so na aba usada). */
-const LIB_URLS={pdflib:"assets/lib/pdf-lib.min.js?v=20261209a",pdfjs:"assets/lib/pdf.min.js?v=20261209a"};
+const LIB_URLS={pdflib:"assets/lib/pdf-lib.min.js?v=20261209b",pdfjs:"assets/lib/pdf.min.js?v=20261209b"};
 const libPromises={};
 function loadScriptOnce(src){
   if([...document.scripts].some(s=>(s.src||"").includes(src.split("?")[0])))return Promise.resolve();
@@ -23,7 +23,7 @@ function loadPdfLib(){
 function loadPdfJs(){
   if(typeof pdfjsLib!=="undefined")return Promise.resolve();
   libPromises.pdfjs ??= loadScriptOnce(LIB_URLS.pdfjs).then(()=>{
-    try{ pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("assets/lib/pdf.worker.min.js?v=20261209a",document.baseURI).href; }catch(e){}
+    try{ pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("assets/lib/pdf.worker.min.js?v=20261209b",document.baseURI).href; }catch(e){}
   });
   return libPromises.pdfjs;
 }
