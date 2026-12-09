@@ -6,7 +6,7 @@
 <title>DocConvert — PDF para Arquivamento & Compressor</title>
 <meta name="description" content="Converta imagens em PDF para arquivamento, comprima e mescle PDFs. 100% local no navegador, sem envio de arquivos.">
 <meta name="robots" content="index, follow">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261209e">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261209f">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta property="og:title" content="DocConvert — PDF para Arquivamento & Compressor">
 <meta property="og:description" content="Converta imagens em PDF para arquivamento, comprima e mescle PDFs. 100% local no navegador, sem envio de arquivos.">
@@ -15,17 +15,17 @@
 <link rel="canonical" href="https://silvioalbqrq.github.io/DocConvert/">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1C1917">
-<meta name="asset-v" content="20261209e">
+<meta name="asset-v" content="20261209f">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="site.webmanifest">
 
-<link rel="stylesheet" href="styles.css?v=20261209e">
+<link rel="stylesheet" href="styles.css?v=20261209f">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header id="top">
-  <a class="logo" href="#top"><img class="logo-icon" src="logo.svg?v=20261209e" width="36" height="36" alt=""> DocConvert</a>
+  <a class="logo" href="#top"><img class="logo-icon" src="logo.svg?v=20261209f" width="36" height="36" alt=""> DocConvert</a>
   <span class="header-badge">Uso pessoal · v2.1 · VMF</span>
 </header>
 
@@ -41,7 +41,7 @@
   <div class="tabs" role="tablist" aria-label="Funções do DocConvert">
     <button class="tab-btn active" type="button" id="tab-img2pdf" role="tab" aria-selected="true" data-tab="img2pdf"><span aria-hidden="true">🖼️</span> Imagem → PDF</button>
     <button class="tab-btn" type="button" id="tab-compress" role="tab" aria-selected="false" data-tab="compress" tabindex="-1"><span aria-hidden="true">🗜️</span> Compressão PDF</button>
-    <button class="tab-btn" type="button" id="tab-optimize" role="tab" aria-selected="false" data-tab="optimize" tabindex="-1"><span aria-hidden="true">⚡</span> Mesclar / Otimizar</button>
+    <button class="tab-btn" type="button" id="tab-optimize" role="tab" aria-selected="false" data-tab="optimize" tabindex="-1"><span aria-hidden="true">⚡</span> Mesclar PDFs</button>
   </div>
 
   <div class="sheet">
@@ -189,12 +189,11 @@
     <div class="section-title">
       <div class="section-icon">⚡</div>
       <div class="section-info">
-        <h2>Mesclar e otimizar PDFs</h2>
-        <p>Junte vários PDFs na ordem que quiser, atualize título/autor e salve um arquivo único e leve.</p>
+        <h2>Mesclar PDFs</h2>
+        <p>Junte vários PDFs na ordem que quiser, atualize título/autor e salve um único arquivo com todas as páginas.</p>
       </div>
     </div>
     <div class="info-box green"><span>✅</span><span>Tudo local com <strong>pdf-lib</strong>. Use ↑ ↓ para reordenar antes de mesclar.</span></div>
-    <div class="info-box amber"><span>🔒</span><span><strong>Senha/proteção:</strong> este app gera PDF <strong>sem criptografia real</strong> (limitação do pdf-lib no navegador). Para senha verdadeira, use Adobe Acrobat, qpdf ou Ghostscript. As flags “bloquear impressão/cópia” são apenas indicativas.</span></div>
     <div class="card">
       <div class="card-title">Selecionar PDFs (1 ou mais)</div>
       <label class="drop-zone" id="dz-opt" for="file-opt">
@@ -210,7 +209,6 @@
       <div class="settings-grid">
         <div class="field"><label for="opt-title">Título do resultante</label><input type="text" id="opt-title" placeholder="Título do PDF resultante"></div>
         <div class="field"><label for="opt-author">Autor</label><input type="text" id="opt-author" placeholder="Autor ou empresa"></div>
-        <div class="field"><label for="opt-pass">Senha desejada (aviso acima)</label><input type="password" id="opt-pass" placeholder="Não aplica criptografia real" autocomplete="off"></div>
         <div class="field"><label for="opt-op">Operação</label>
           <select id="opt-op">
             <option value="merge">Mesclar em um único arquivo</option>
@@ -218,8 +216,6 @@
           </select>
         </div>
       </div>
-      <div class="toggle-row"><div class="toggle-label"><span id="lbl-opt-noprint">Sinalizar “bloquear impressão”</span><small id="desc-opt-noprint">Apenas flag indicativa — leitores podem ignorar</small></div><label class="toggle"><input type="checkbox" id="opt-noprint" aria-labelledby="lbl-opt-noprint" aria-describedby="desc-opt-noprint"><span class="toggle-track"></span></label></div>
-      <div class="toggle-row"><div class="toggle-label"><span id="lbl-opt-nocopy">Sinalizar “bloquear cópia”</span><small id="desc-opt-nocopy">Apenas flag indicativa — sem criptografia</small></div><label class="toggle"><input type="checkbox" id="opt-nocopy" aria-labelledby="lbl-opt-nocopy" aria-describedby="desc-opt-nocopy"><span class="toggle-track"></span></label></div>
     </div>
     <div class="btn-row">
       <button class="btn btn-primary" id="btn-optimize" disabled>⚡ Executar</button>
@@ -238,6 +234,6 @@
   <span>Compatibilidade PDF/A não certificada — valide no veraPDF para uso legal</span>
 </footer>
 
-<script src="assets/app.js?v=20261209e" defer></script>
+<script src="assets/app.js?v=20261209f" defer></script>
 </body>
 </html>

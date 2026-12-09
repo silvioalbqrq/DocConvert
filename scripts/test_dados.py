@@ -38,6 +38,9 @@ def main() -> int:
     checar("unpkg.com" not in html and "unpkg.com" not in app, "sem fallback unpkg")
     checar("fonts.googleapis.com" not in html and "fonts.gstatic.com" not in html, "sem Google Fonts")
     checar("onclick=" not in html, "sem handlers onclick inline no HTML")
+    checar("opt-pass" not in html and "opt-pass" not in app, "sem campo de senha inócuo (mesclar)")
+    checar("opt-noprint" not in html and "opt-nocopy" not in html, "sem toggles de flags inócuos (mesclar)")
+    checar("Mesclar / Otimizar" not in html and "Mesclar e otimizar" not in html, "aba rotulada apenas Mesclar PDFs")
 
     print("Arquivos locais das libs e fontes")
     for rel in (

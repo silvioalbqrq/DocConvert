@@ -19,7 +19,7 @@ python -m http.server 8000
 
 - **Imagem → PDF** (JPG/PNG/WEBP/BMP/GIF): multi-página ou um PDF por imagem, perfis PDF/A-1b/2b/3b, página A4/Letter/A3/original, margens, qualidade JPEG e metadados XMP.
 - **Compressão de PDF**: modo Equilibrado (preserva texto vetorial) ou Agressivo (rasteriza tudo), perfis Tela/eBook/Office/Impressão/personalizado, via PDF.js + canvas, 100% local.
-- **Mesclar/otimizar**: junta vários PDFs na ordem da lista (↑/↓), atualiza metadados ou mescla em um único arquivo leve.
+- **Mesclar PDFs**: junta vários PDFs na ordem da lista (↑/↓), atualiza metadados ou mescla em um único arquivo com todas as páginas.
 - Tabs acessíveis (setas/Home/End), progresso nativo `<progress>`, logs por operação e anúncios por uma única região `role="status"`.
 - **Offline/PWA**: manifest + service worker (shell em cache; libs PDF entram em runtime). Tema escuro fixo declarado via `color-scheme: dark`.
 

@@ -9,7 +9,7 @@ function formatSize(b){ if(!isFinite(b)) return '—'; if(b<1024) return b+' B';
 function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
 
 /* Libs PDF auto-hospedadas e carregadas sob demanda (so na aba usada). */
-const LIB_URLS={pdflib:"assets/lib/pdf-lib.min.js?v=20261209e",pdfjs:"assets/lib/pdf.min.js?v=20261209e"};
+const LIB_URLS={pdflib:"assets/lib/pdf-lib.min.js?v=20261209f",pdfjs:"assets/lib/pdf.min.js?v=20261209f"};
 const libPromises={};
 function loadScriptOnce(src){
   if([...document.scripts].some(s=>(s.src||"").includes(src.split("?")[0])))return Promise.resolve();
@@ -23,7 +23,7 @@ function loadPdfLib(){
 function loadPdfJs(){
   if(typeof pdfjsLib!=="undefined")return Promise.resolve();
   libPromises.pdfjs ??= loadScriptOnce(LIB_URLS.pdfjs).then(()=>{
-    try{ pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("assets/lib/pdf.worker.min.js?v=20261209e",document.baseURI).href; }catch(e){}
+    try{ pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("assets/lib/pdf.worker.min.js?v=20261209f",document.baseURI).href; }catch(e){}
   });
   return libPromises.pdfjs;
 }
@@ -371,7 +371,6 @@ async function optimizePDF(){
   if(typeof PDFLib==='undefined'){ needLib('opt','Biblioteca PDF ainda carregando. Aguarde alguns segundos e tente de novo.'); return; }
   const btn=getEl('btn-optimize'); btn.disabled=true; hideResult('opt'); getEl('log-opt').innerHTML='';
   const title=getEl('opt-title').value.trim(), author=getEl('opt-author').value.trim();
-  const pass=getEl('opt-pass').value.trim();
   const op=getEl('opt-op').value;
   if(op==='meta'){ await updateMetadataOnly(); return; }
   async function updateMetadataOnly(){
@@ -414,8 +413,6 @@ async function optimizePDF(){
     setProgress('opt',82,'Metadados…');
     if(title)merged.setTitle(title); if(author)merged.setAuthor(author);
     merged.setCreator('DocConvert'); merged.setCreationDate(new Date());
-    if(pass||getEl('opt-noprint').checked||getEl('opt-nocopy').checked)
-      log('opt','⚠ Senha/flags registradas como metadados informativos — sem criptografia real (limitação do navegador).','warn');
     setProgress('opt',92,'Salvando…');
     const bytes=await merged.save({useObjectStreams:true});
     const name=outName(state.opt[0].name);
