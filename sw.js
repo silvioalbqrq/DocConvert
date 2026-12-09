@@ -1,6 +1,6 @@
 /* Service worker — cache do shell para uso offline (libs PDF entram em runtime).
    Ao publicar uma nova versão, atualize VERSION junto com <meta name="asset-v">. */
-const VERSION = "20261209c";
+const VERSION = "20261209d";
 const SHELL = `docconv-shell-${VERSION}`;
 
 const CORE = [
